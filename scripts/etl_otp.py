@@ -21,26 +21,39 @@ def generate_mock_sensor_logs(file_path):
     stations = [
         ('BD', 'Bandung', 'Daop 2', 'Besar'),
         ('KAC', 'Kiaracondong', 'Daop 2', 'Kelas 1'),
-        ('CN', 'Cirebon', 'Daop 3', 'Besar'),
-        ('GMR', 'Gambir', 'Daop 1', 'Besar')
+        ('CMI', 'Cimahi', 'Daop 2', 'Kelas 1'),
+        ('PDL', 'Padalarang', 'Daop 2', 'Kelas 1'),
+        ('PWK', 'Purwakarta', 'Daop 2', 'Kelas 1'),
+        ('CKP', 'Cikampek', 'Daop 1', 'Besar'),
+        ('BKS', 'Bekasi', 'Daop 1', 'Besar'),
+        ('JNG', 'Jatinegara', 'Daop 1', 'Besar'),
+        ('GMR', 'Gambir', 'Daop 1', 'Besar'),
+        ('CN', 'Cirebon', 'Daop 3', 'Besar')
     ]
+    
     trains = [
         ('KA-43', 'Argo Parahyangan', 'Eksekutif'),
+        ('KA-44', 'Argo Parahyangan', 'Eksekutif'),
         ('KA-111', 'Ciremai', 'Campuran'),
+        ('KA-112', 'Ciremai', 'Campuran'),
         ('KA-251', 'Serayu', 'Ekonomi'),
-        ('KA-105', 'Gajayana', 'Eksekutif')
+        ('KA-252', 'Serayu', 'Ekonomi'),
+        ('KA-105', 'Gajayana', 'Eksekutif'),
+        ('KA-81', 'Taksaka', 'Eksekutif'),
+        ('KA-131', 'Harina', 'Campuran'),
+        ('KA-215', 'Cikuray', 'Ekonomi')
     ]
     
     records = []
     base_date = datetime.now().strftime('%Y-%m-%d')
     
-    for i in range(20):
+    for i in range(60):
         st = random.choice(stations)
         tr = random.choice(trains)
         sched_arr_hour = random.randint(5, 22)
         sched_arr = datetime.strptime(f"{base_date} {sched_arr_hour:02d}:00:00", "%Y-%m-%d %H:%M:%S")
         
-        # Simulasi delay sensor antara -2 menit (lebih awal) hingga +18 menit
+        # Simulasi delay sensor antara -1 menit (lebih awal) hingga +18 menit
         delay_arr = random.choice([-1, 0, 1, 2, 3, 4, 8, 12, 18])
         actual_arr = sched_arr + timedelta(minutes=delay_arr)
         
